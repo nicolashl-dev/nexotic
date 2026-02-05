@@ -1,0 +1,70 @@
+/* Estilos del botón de soporte basados en Zendesk */
+.zendeskLauncher {
+  align-items: center;
+  border-radius: 150px;
+  display: flex;
+  gap: 6px;
+  height: var(--spacing-48, 48px);
+  height: auto;
+  padding: 12px 22px;
+  transition: transform 0.6s;
+  transition-property: transform, opacity;
+  width: var(--spacing-48, 48px);
+  width: auto;
+  z-index: 89;
+  border: none;
+  cursor: pointer;
+}
+
+.zendeskLauncher.vEnterFrom {
+  opacity: 0;
+  transform: translateY(50%);
+}
+
+.background {
+  position: absolute;
+  inset: 0;
+  -webkit-backdrop-filter: blur(20px);
+  backdrop-filter: blur(20px);
+  background-color: #00000054;
+  border-radius: 150px;
+  transition: transform 0.2s;
+}
+
+.backgroundOverlay {
+  position: absolute;
+  inset: 0;
+  background-color: #919fb654;
+  border-radius: 150px;
+}
+
+.supportIcon {
+  height: var(--spacing-24, 24px);
+  width: var(--spacing-24, 24px);
+  color: #fff;
+  position: relative;
+  z-index: 2;
+}
+
+.body {
+  color: #fff;
+  z-index: 2;
+  position: relative;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .zendeskLauncher:hover .background {
+    transform: scale(0.966);
+  }
+}
+
+.zendeskLauncher:active .background {
+  transform: scale(0.933);
+}
+
+@media only screen and (min-width: 2000px) {
+  .zendeskLauncher {
+    gap: 0.3vw;
+    padding: 0.6vw 1.1vw;
+  }
+}
